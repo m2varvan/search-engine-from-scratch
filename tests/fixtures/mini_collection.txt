@@ -1,0 +1,75 @@
+<DOC>
+<DOCNO> LA010189-0001 </DOCNO>
+<HEADLINE>
+<P>
+Doc 1 has a
+multiline headline with tags.
+</P>
+</HEADLINE>
+<TEXT>
+A b c d. A a b.
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA011290-1001 </DOCNO>
+<HEADLINE>Doc 2</HEADLINE>
+<TEXT>
+B a c.  C a b.
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA011290-1001 </DOCNO>
+<TEXT>
+No headline in doc 3
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA032290-2001 </DOCNO>
+<HEADLINE>Doc 4 has multiline text</HEADLINE>
+<TEXT>
+First line.
+Second line.
+Third line.
+Fourth line.
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA022590-3001 </DOCNO>
+<HEADLINE>Doc 5 has no text</HEADLINE>
+<TEXT>
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA021190-4001 </DOCNO>
+<HEADLINE>Doc 6 has no text except a space</HEADLINE>
+<TEXT>
+
+
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA023190-5001 </DOCNO>
+<HEADLINE>Doc 7 has more punctuation and excessive spacing!!! !! !   </HEADLINE>
+<TEXT>
+First line.      !
+Second line.     !!
+Third line.      !!!
+Fourth line.     !!!!
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA041290-6001 </DOCNO>
+<HEADLINE>Doc 8 no text tag</HEADLINE>
+</DOC>
+<DOC>
+<DOCNO> LA050189-7001 </DOCNO>
+<HEADLINE>
+
+Doc 9 has a
+multiline headline, extra spacking but no extra tags.
+
+</HEADLINE>
+<TEXT>
+A b c d. A a b.
+</TEXT>
+</DOC>

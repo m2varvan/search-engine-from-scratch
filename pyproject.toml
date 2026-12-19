@@ -1,7 +1,7 @@
 [project]
 name = "searchengine"
 version = "0.1.0"
-description = "Compressed inverted index, Boolean retrieval and BM25 ranking"
+description = "Search engine with Boolean AND, BM25 and TREC evaluation"
 requires-python = ">=3.12"
 dependencies = [
     "nltk>=3.10.4",
@@ -13,6 +13,8 @@ dev = [
     "pytest>=9.1.1",
 ]
 
+# pytest settings. `pythonpath = ["."]` makes the repository root importable,
+# so tests can write `from searchengine.gzlines import count_lines`.
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]

@@ -1,4 +1,7 @@
-from searchengine.index_builder import extract_text, tokenize, convert_tokens_to_ids, count_words, add_to_postings
+"""Since build_inv_index() has many core features such as extracting the text to index, tokenization, the lexicon, the postings list and thier counts, 
+the document lengths and saving the index and reading it back. This file aims to test all those core features within that function."""
+
+from searchengine.index_builder import extract_text, tokenize, convert_tokens_to_ids, count_words, add_to_postings, build_inv_index
 import array
 
 """Tests for extract_text()"""
@@ -43,7 +46,7 @@ def test_remove_tags_inside_section():
 """Tests for tokenize()"""
 
 def test_tokenize():
-
+    
     document = """
     <HEADLINE>
     <P>
@@ -51,10 +54,10 @@ def test_tokenize():
     </P>
     </HEADLINE>
     """
-
+    
     text = extract_text(document)
     list_of_tokens = tokenize(text, [])
-
+    
     assert list_of_tokens == ["at", "t", "s", "q3", "profit"]
 
 def test_tokenize_keeps_digits_inside_tokens():
@@ -125,12 +128,12 @@ def test_add_to_postings_for_multiple_documents():
 
     assert inverted_index[0].tolist() == [0, 2, 1, 5]
 
-def test_save_index(indexed_bm25_collection):
+def test_save_index(indexed_collection):
 
-    lexicon_path = indexed_bm25_collection / "lexicon.txt"
-    index_path = indexed_bm25_collection / "index.bin"
-    offsets_path = indexed_bm25_collection / "index-offsets.bin"
-    doc_lengths_path = indexed_bm25_collection / "doc-lengths.txt"
+    lexicon_path = indexed_collection / "lexicon.txt"
+    index_path = indexed_collection / "index.bin"
+    offsets_path = indexed_collection / "index-offsets.bin"
+    doc_lengths_path = indexed_collection / "doc-lengths.txt"
 
     assert lexicon_path.exists()
     assert index_path.exists()

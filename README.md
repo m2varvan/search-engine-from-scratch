@@ -1,50 +1,54 @@
 # Inverted Search
 
-A local Python search engine for tagged text collections. Build a compressed index once, then explore documents interactively or compare ranked runs against relevance judgments.
+A Python search engine for gzip-compressed news collections. It builds an inverted index, retrieves documents by ID, ranks queries with Boolean AND or BM25, and evaluates TREC runs.
 
-## Try it
+## Run the example
 
-From the repository root with Python 3.12+ and [uv](https://docs.astral.sh/uv/) installed, run the following commands.
+Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run these commands to index the three sample articles and start interactive search.
 
 ```sh
 uv sync --locked
-uv run python -m searchengine index examples/news.txt index
-uv run python -m searchengine search index
+gzip -c examples/news.txt > news.gz
+uv run python CountLines.py news.gz
+uv run python IndexEngine.py news.gz index
+uv run python Search.py index
 ```
 
-Type `electric ferry`. The first match should be the ferry story, followed by the article about buses that also matches *electric*. Enter a rank to read the original record, `n` to search again, or `q` to quit. Add `--boolean` to the search command to require both words.
+Try `electric ferry`. The ferry story ranks first. Enter `1` to read it, `n` for another query, or `q` at the results prompt to quit.
 
-```text
-1. River ferry returns (R1) May 4
-The electric ferry crossed the river this morning. Bikes are welcome on board.
-```
-
-## Compare retrieval methods
+You can also retrieve an article directly by its document number or zero-based internal ID.
 
 ```sh
-uv run python -m searchengine run index examples/queries.txt ranked.run
-uv run python -m searchengine run index examples/queries.txt matches.run --boolean
-uv run python -m searchengine evaluate examples/qrels.txt ranked.run
-uv run python -m searchengine get index R1
-uv run python -m searchengine get index 0 --id
-uv run python -m pytest -q
+uv run python GetDoc.py index docno LA050489-0001
+uv run python GetDoc.py index id 0
 ```
 
-Each query takes two lines, a topic ID followed by its text. The `topics` command converts TREC topic titles to this format. Runs use six TREC columns. Evaluation reads four-column relevance judgments, treats positive grades as relevant, and reports average precision, precision at 10, and nDCG at 10 and 1,000 for each judged topic. Missing topics score zero.
+## Batch retrieval and evaluation
 
-## Index your own collection
-
-Use plain UTF-8 text or a gzip file ending in `.gz`. Follow [the example](examples/news.txt) with each opening and closing DOC tag on its own line and a unique single-token DOCNO. The indexer reads HEADLINE, TEXT and GRAPHIC sections. DATE is optional. Use a fresh output directory for each build.
+Use a new output filename for each run. [queries.txt](examples/queries.txt) alternates topic IDs and query text. [qrels.txt](examples/qrels.txt) contains the corresponding relevance judgments.
 
 ```sh
-uv run python -m searchengine count data/articles.gz
-uv run python -m searchengine index data/articles.gz index-stemmed --stem
-uv run python -m searchengine search index-stemmed
+uv run python BooleanAND.py index examples/queries.txt boolean.run
+uv run python BM25.py index examples/queries.txt bm25.run
+uv run python Evaluate.py examples/qrels.txt bm25.run
 ```
 
-## How retrieval works
+The evaluator reports average precision, precision at 10, and normalized discounted cumulative gain at 10 and 1,000 for each topic.
 
-- The indexer lowercases alphanumeric terms and optionally applies Porter stemming. The saved index records the mode for future queries.
-- Each document and term posting list is compressed separately. Offset tables let the engine read just the records it needs. Index construction keeps postings in memory, and binary arrays use native byte order.
-- Boolean search intersects sorted document IDs, starting with the shortest list. BM25 uses unique query terms, positive IDF, k1 = 1.2 and b = 0.75. Scores omit the constant k1 + 1 factor, which leaves rank order unchanged.
-- Batch and interactive search share one ranker. BM25 runs keep up to 1,000 hits. Interactive search displays ten and selects up to two sentences per hit using query coverage, term frequency, consecutive matches and sentence position.
+To compare Porter stemming, build a separate index and enable stemming on both commands. Interactive search uses the unstemmed index.
+
+```sh
+uv run python IndexEngine.py news.gz index-stem --stem
+uv run python BM25.py index-stem examples/queries.txt stem.run --stem
+uv run python Evaluate.py examples/qrels.txt stem.run
+```
+
+## Using your own data
+
+Follow the record layout in [news.txt](examples/news.txt). The indexer derives dates from document numbers in the form `LAMMDDYY-NNNN` and assumes years in the 1900s. It indexes HEADLINE, TEXT and GRAPHIC sections. Compress the collection with gzip before indexing.
+
+Supply an existing query file for custom topics. If the file is missing, the original query builder expects a local `topics.401-450.txt` and extracts 45 titles after exclusions.
+
+## Tests
+
+Run `uv run python -m pytest -q` to test indexing, document lookup, gzip input and retrieval.

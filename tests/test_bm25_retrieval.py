@@ -1,4 +1,4 @@
-from searchengine.retrieval import batch
+from searchengine.bm25_rank_builder import bm25_ranking
 import pytest
 
 def test_single_keyword(indexed_bm25_collection, tmp_path):
@@ -11,7 +11,7 @@ def test_single_keyword(indexed_bm25_collection, tmp_path):
             "accident\n"
         )
 
-    batch(indexed_bm25_collection, query_path, results_path)
+    bm25_ranking(indexed_bm25_collection, query_path, results_path)
 
     rows = [line.split() for line in results_path.read_text(encoding='utf-8').splitlines()]
     assert [row[2] for row in rows] == [
@@ -32,7 +32,7 @@ def test_two_query_terms(indexed_bm25_collection, tmp_path):
             "accident accident solar\n"
         )
 
-    batch(indexed_bm25_collection, query_path, results_path)
+    bm25_ranking(indexed_bm25_collection, query_path, results_path)
 
     rows = [line.split() for line in results_path.read_text(encoding='utf-8').splitlines()]
     assert [row[2] for row in rows] == [
@@ -54,7 +54,7 @@ def test_stemmed_index_and_query(stemmed_indexed_bm25_collection, tmp_path):
             "accident accidents\n"
         )
 
-    batch(stemmed_indexed_bm25_collection, query_path, results_path)
+    bm25_ranking(stemmed_indexed_bm25_collection, query_path, results_path, stem=True)
 
     rows = [line.split() for line in results_path.read_text(encoding='utf-8').splitlines()]
     assert [row[2] for row in rows] == [
