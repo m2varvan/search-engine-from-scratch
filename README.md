@@ -1,6 +1,6 @@
-# Inverted Search
+# Search Engine from Scratch
 
-A Python search engine for gzip-compressed news collections. It builds an inverted index, retrieves documents by ID, ranks queries with Boolean AND or BM25, and evaluates TREC runs.
+A document search engine built from scratch in Python, featuring inverted indexing, Boolean retrieval, BM25 ranking, Porter stemming, query-biased summaries, and retrieval evaluation.
 
 ## Run the example
 
