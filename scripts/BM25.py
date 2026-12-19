@@ -1,25 +1,34 @@
 import gzip
 import sys
 from pathlib import Path
+import argparse
 
-from searchengine.boolAND_query_engine import boolAND_retrieve, build_queries_file
+from searchengine.bm25_rank_builder import bm25_ranking, build_queries_file
 
 USAGE = """\
-Usage: uv run python BooleanAND.py latimes-index queries.txt boolean-results.txt
+Usage: uv run python -m scripts.BM25 latimes-index queries.txt bm25-results.txt
 
-This program is a query engine, that performs boolean and retrieval for a list of queries.
+This program is a query engine, that performs BM25 retrieval for a list of queries.
 """
 
 
 def main(argv):
     """Run the program. Returns the process exit code: 0 for success."""
-    if len(argv) != 4:
-        print(USAGE, file=sys.stderr)
-        return 1
 
-    index_path = argv[1]                                                    
-    query_path = argv[2]
-    ouput_path = argv[3]
+    parser = argparse.ArgumentParser(
+        usage="uv run python -m scripts.BM25 latimes-index queries.txt bm25-results.txt or uv run python -m scripts.BM25 latimes-index-stem queries.txt bm25-stem-results.txt --stem",
+        description="Reads latimes.gz and stores each document and its metadata.",
+    )    
+    parser.add_argument("index_path")
+    parser.add_argument("query_path")
+    parser.add_argument("output_path")
+    parser.add_argument("--stem", action="store_true")
+    args = parser.parse_args(argv[1:])
+
+    index_path = args.index_path
+    query_path = args.query_path
+    ouput_path = args.output_path
+
     try:
         path = Path(query_path)
         path_2 = Path(ouput_path)
@@ -30,7 +39,7 @@ def main(argv):
         if path_2.exists():
             raise FileExistsError(f"File already exists: {path_2}")
         
-        boolAND_retrieve(index_path, query_path, ouput_path)
+        bm25_ranking(index_path, query_path, ouput_path, stem=args.stem)
 
     except FileExistsError as e:
         print(f"Error: {e}")

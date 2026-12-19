@@ -2,6 +2,8 @@
 
 A document search engine built from scratch in Python, featuring inverted indexing, Boolean retrieval, BM25 ranking, Porter stemming, query-biased summaries, and retrieval evaluation.
 
+The main commands are `IndexEngine.py`, `Search.py` and `Evaluate.py`. Run the supporting tools in `scripts/` from the repository root with `uv run python -m scripts.<name>`.
+
 ## Run the example
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, run these commands to index the three sample articles and start interactive search.
@@ -9,7 +11,7 @@ Use Python 3.12 and [uv](https://docs.astral.sh/uv/). From the repository root, 
 ```sh
 uv sync --locked
 gzip -c examples/news.txt > news.gz
-uv run python CountLines.py news.gz
+uv run python -m scripts.CountLines news.gz
 uv run python IndexEngine.py news.gz index
 uv run python Search.py index
 ```
@@ -19,8 +21,8 @@ Try `electric ferry`. The ferry story ranks first. Enter `1` to read it, `n` for
 You can also retrieve an article directly by its document number or zero-based internal ID.
 
 ```sh
-uv run python GetDoc.py index docno LA050489-0001
-uv run python GetDoc.py index id 0
+uv run python -m scripts.GetDoc index docno LA050489-0001
+uv run python -m scripts.GetDoc index id 0
 ```
 
 ## Batch retrieval and evaluation
@@ -28,8 +30,8 @@ uv run python GetDoc.py index id 0
 Use a new output filename for each run. [queries.txt](examples/queries.txt) alternates topic IDs and query text. [qrels.txt](examples/qrels.txt) contains the corresponding relevance judgments.
 
 ```sh
-uv run python BooleanAND.py index examples/queries.txt boolean.run
-uv run python BM25.py index examples/queries.txt bm25.run
+uv run python -m scripts.BooleanAND index examples/queries.txt boolean.run
+uv run python -m scripts.BM25 index examples/queries.txt bm25.run
 uv run python Evaluate.py examples/qrels.txt bm25.run
 ```
 
@@ -39,7 +41,7 @@ To compare Porter stemming, build a separate index and enable stemming on both c
 
 ```sh
 uv run python IndexEngine.py news.gz index-stem --stem
-uv run python BM25.py index-stem examples/queries.txt stem.run --stem
+uv run python -m scripts.BM25 index-stem examples/queries.txt stem.run --stem
 uv run python Evaluate.py examples/qrels.txt stem.run
 ```
 

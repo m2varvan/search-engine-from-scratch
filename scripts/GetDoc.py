@@ -4,8 +4,8 @@ import sys
 from searchengine.index_decoder import docno_extracter, id_extracter
 
 USAGE = """\
-Usage: uv run python GetDoc.py latimes-index docno LA021590-0062
-Or:    uv run python GetDoc.py latimes-index id 17
+Usage: uv run python -m scripts.GetDoc latimes-index docno LA021590-0062
+Or:    uv run python -m scripts.GetDoc latimes-index id 17
 
 This program aims to extract the raw text with the metadata based on if you enter a docno or the internal integer id
 """

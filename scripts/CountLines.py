@@ -1,7 +1,7 @@
 """Example user-facing program: count the lines in a gzip'd file.
 
 Usage:
-    uv run python CountLines.py latimes.gz
+    uv run python -m scripts.CountLines latimes.gz
 
 This script shows the pattern your IndexEngine.py and GetDoc.py should
 follow. Notice what it does and does not do:
@@ -21,7 +21,7 @@ import sys
 from searchengine.gzlines import count_lines
 
 USAGE = """\
-Usage: uv run python CountLines.py <path-to-gzipped-file>
+Usage: uv run python -m scripts.CountLines <path-to-gzipped-file>
 
 Counts the lines in a gzip'd text file without uncompressing it on disk.
 """
