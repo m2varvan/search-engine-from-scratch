@@ -1,0 +1,30 @@
+<DOC>
+<DOCNO> LA010123-0001 </DOCNO>
+<TEXT>
+accident bridge
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA021523-0042 </DOCNO>
+<TEXT>
+accident accident
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA031884-0107 </DOCNO>
+<TEXT>
+accident tunnel signal report
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA072405-0239 </DOCNO>
+<TEXT>
+accidents highway closure
+</TEXT>
+</DOC>
+<DOC>
+<DOCNO> LA122999-9999 </DOCNO>
+<TEXT>
+solar panel
+</TEXT>
+</DOC>

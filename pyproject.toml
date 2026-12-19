@@ -1,0 +1,18 @@
+[project]
+name = "searchengine"
+version = "0.1.0"
+description = "Compressed inverted index, Boolean retrieval and BM25 ranking"
+requires-python = ">=3.12"
+dependencies = [
+    "nltk>=3.10.4",
+    "pysbd>=0.3.4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

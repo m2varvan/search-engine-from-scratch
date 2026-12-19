@@ -1,0 +1,18 @@
+<DOC>
+<DOCNO>R1</DOCNO>
+<DATE>May 4</DATE>
+<HEADLINE>River ferry returns</HEADLINE>
+<TEXT>The electric ferry crossed the river this morning. Bikes are welcome on board. The first trip leaves at dawn.</TEXT>
+</DOC>
+<DOC>
+<DOCNO>R2</DOCNO>
+<DATE>May 5</DATE>
+<HEADLINE>New river trail opens</HEADLINE>
+<TEXT>Runners can now follow the river from the park to the harbor. The trail passes two bridges.</TEXT>
+</DOC>
+<DOC>
+<DOCNO>R3</DOCNO>
+<DATE>May 6</DATE>
+<HEADLINE>Electric buses arrive</HEADLINE>
+<TEXT>Three electric buses enter service on Monday. Each bus has space for two bikes.</TEXT>
+</DOC>
