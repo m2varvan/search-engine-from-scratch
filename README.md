@@ -2,6 +2,8 @@
 
 A Python search engine that indexes news articles, ranks documents with BM25, and shows the sentences most relevant to a query. You can also run a list of queries and measure how well the results match human relevance judgments.
 
+[Watch the video demonstrations](demos/README.md) to see ranked search, full article lookup, and how the CLI handles invalid input using the synthetic collection.
+
 ## File structure
 
 | Path | Role |
@@ -62,6 +64,10 @@ The first argument to `Evaluate.py` is the [relevance judgments file](examples/q
 | nDCG at 10 and 1,000 | How close the ranking comes to the ideal order at each cutoff, giving more weight to earlier relevant hits. |
 
 For the first sample query, BM25 puts the only relevant article first. That earns average precision of 1.0 and precision at 10 of 0.1.
+
+## Dataset availability
+
+The original Los Angeles Times collection (1989–1990) used during development is excluded from this repository due to TREC licensing and copyright restrictions. The [synthetic sample collection](examples/news.txt) is included for demonstrations and testing. Researchers can request access to the original collection through [NIST TREC Disks 4 and 5](https://trec.nist.gov/data/cd45/).
 
 ## Using your own data
 
